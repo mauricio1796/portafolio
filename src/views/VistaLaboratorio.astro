@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoClip from '../components/VideoClip.astro';
+import Cierre from '../components/Cierre.astro';
+import { alternasDe, ruta, rutaProyecto, type Idioma } from '../i18n/rutas';
+import Icono from '../components/Icono.astro';
+import posterReel from '../assets/proyectos/portada/reel-poster.jpg';
+import posterNavaja from '../assets/proyectos/la-casa-el-barbero/sistema-navaja-poster.jpg';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const c = lang === 'es' ? {
+  title: 'Laboratorio', etiqueta: 'Laboratorio',
+  h1: 'Experimentos, herramientas internas y cosas a medio camino.',
+  intro: 'No todo es un producto terminado. Aquí van las herramientas que construyo para trabajar mejor y las ideas que estoy probando.',
+  description: 'Laboratorio de Mauricio Mosquera: la fábrica automática de demos de este portafolio, sistemas de diseño y herramientas internas construidas con IA.',
+  items: [
+    {
+      titulo: 'Fábrica de demos de este portafolio',
+      texto: 'Los videos de este sitio no se grabaron a mano. Un script abre cada proyecto en un navegador, sigue un recorrido guionizado, graba la pantalla fotograma a fotograma, oculta ventanas emergentes, bloquea rastreadores de terceros y comprime todo para la web. Cuando una app cambia, se vuelve a grabar con un comando.',
+      stack: ['Playwright', 'Chrome DevTools Protocol', 'ffmpeg', 'Node.js'],
+      clip: { src: '/video/portada/reel', poster: posterReel, alt: 'Reel con tramos de varios proyectos grabados automáticamente.' },
+      enlace: null,
+    },
+    {
+      titulo: 'Sistema visual "Cuero" para un SaaS de barberías',
+      texto: 'El sistema de diseño del SaaS de La Casa el Barbero: tokens de color validados para daltonismo, tipografía con carácter de letrero, componentes y modo oscuro. Está en diseño; el producto todavía no existe.',
+      stack: ['Sistema de diseño', 'Accesibilidad', 'HTML y CSS'],
+      clip: { src: '/video/la-casa-el-barbero/sistema-navaja', poster: posterNavaja, alt: 'Recorrido por el sistema visual Cuero: paleta, tipografía y componentes.' },
+      enlace: { texto: 'Ver el caso completo', href: rutaProyecto('la-casa-el-barbero', 'es') },
+    },
+  ],
+} : {
+  title: 'Lab', etiqueta: 'Lab',
+  h1: 'Experiments, internal tools and things in progress.',
+  intro: 'Not everything is a finished product. These are the tools I build to work better and the ideas I am testing.',
+  description: 'Lab of Mauricio Mosquera: the automated demo factory behind this portfolio, design systems and internal tools built with AI.',
+  items: [
+    {
+      titulo: 'The demo factory behind this portfolio',
+      texto: 'The videos on this site were not recorded by hand. A script opens each project in a browser, follows a scripted walkthrough, records the screen frame by frame, hides pop-ups, blocks third-party trackers and compresses everything for the web. When an app changes, it is re-recorded with one command.',
+      stack: ['Playwright', 'Chrome DevTools Protocol', 'ffmpeg', 'Node.js'],
+      clip: { src: '/video/portada/reel', poster: posterReel, alt: 'Reel with segments of several automatically recorded projects.' },
+      enlace: null,
+    },
+    {
+      titulo: '"Cuero" design system for a barbershop SaaS',
+      texto: 'The design system for the La Casa el Barbero SaaS: color tokens validated for color blindness, sign-style typography, components and dark mode. It is in design; the product does not exist yet.',
+      stack: ['Design system', 'Accessibility', 'HTML and CSS'],
+      clip: { src: '/video/la-casa-el-barbero/sistema-navaja', poster: posterNavaja, alt: 'Walkthrough of the Cuero visual system: palette, typography and components.' },
+      enlace: { texto: 'Read the full case study', href: rutaProyecto('la-casa-el-barbero', 'en') },
+    },
+  ],
+};
+---
+<Base lang={lang} title={c.title} description={c.description} alternas={alternasDe('laboratorio')} migas={[{ nombre: lang === 'es' ? 'Inicio' : 'Home', ruta: ruta('inicio', lang) }]}>
+  <header class="contenedor cabeza-pagina">
+    <span class="etiqueta">{c.etiqueta}</span>
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+  </header>
+  <section class="contenedor seccion seccion--ajustada experimentos" aria-label={c.title}>
+    {c.items.map(it => (
+      <article class="experimento" data-aparecer>
+        <div class="navegador">
+          <div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span></div>
+          <VideoClip src={it.clip.src} poster={it.clip.poster} ancho={1280} alto={800} alt={it.clip.alt} lang={lang} />
+        </div>
+        <h2>{it.titulo}</h2>
+        <p>{it.texto}</p>
+        <div class="fila__meta">{it.stack.map(s => <span class="chip">{s}</span>)}</div>
+        {it.enlace && <p class="mas"><a class="enlace-flecha" href={it.enlace.href}>{it.enlace.texto} <Icono nombre="flecha" /></a></p>}
+      </article>
+    ))}
+  </section>
+  <Cierre lang={lang} />
+</Base>

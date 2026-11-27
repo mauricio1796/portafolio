@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Cierre from '../components/Cierre.astro';
+import { PERFIL } from '../data/perfil';
+import { alternasDe, ruta, type Idioma } from '../i18n/rutas';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const c = lang === 'es' ? {
+  title: 'Sobre mí', etiqueta: 'Sobre mí',
+  h1: 'Construyo software con IA que hace trabajo real.',
+  description: 'Mauricio Mosquera, desarrollador de aplicaciones con IA en Bogotá: experiencia, formación, habilidades y cómo llegó a publicar su propia app.',
+  bio: [
+    'Soy Mauricio Mosquera, desarrollador de aplicaciones con IA en Bogotá. Construyo software con modelos de lenguaje que hace trabajo real: agentes con herramientas, visión, voz, simulación y automatización, y lo llevo a producción cuidando costo, latencia, seguridad y privacidad.',
+    'Mi proyecto más grande es FinancyAI, una app de finanzas personales con un asistente de IA llamado Finn. La diseñé, la construí y la publiqué en App Store y Google Play. Fue mi trabajo de grado y recibió calificación de excelente.',
+    'Antes de programar trabajé, y sigo trabajando, con datos sensibles del sector salud. Esos 9 años me enseñaron algo que aplico en cada proyecto: la información de las personas se cuida desde el diseño, no al final.',
+  ],
+  experiencia: 'Experiencia', formacion: 'Formación', habilidades: 'Habilidades', idiomas: 'Idiomas',
+  exp: [
+    ['2025 · hoy', 'Desarrollador de aplicaciones con IA', 'Independiente, remoto. Creador de FinancyAI, InsightLab AI y Dojo SDD; webs para clientes.'],
+    ['2017 · hoy', 'Analista de datos, sector salud', 'Bogotá. Empecé digitando información y crecí hasta analista, siempre con datos sensibles.'],
+  ],
+  edu: [
+    ['2027', 'Tecnólogo en Desarrollo de Software', 'Universitaria Agustiniana, Bogotá. Materias terminadas; grado en marzo de 2027.'],
+    ['2024', 'Google Cloud Computing Foundations', 'Google Cloud Academy con la Universitaria Agustiniana. 4 cursos, 40 horas.'],
+    ['2015', 'Técnico en Mantenimiento de Equipos de Cómputo', 'SENA.'],
+  ],
+  grupos: [
+    ['IA aplicada', ['Claude API (herramientas y visión)', 'OpenAI', 'Whisper y voz', 'Agentes', 'Claude Code']],
+    ['IA en producción', ['Límites y guardas', 'Control de tokens y costos', 'Latencia p50/p95', 'Consentimiento y privacidad']],
+    ['Lenguajes', ['TypeScript', 'JavaScript', 'Python', 'SQL y PL/pgSQL', 'Kotlin', 'Swift']],
+    ['Móvil y frontend', ['React Native', 'Expo', 'React', 'Next.js', 'Astro', 'Tailwind']],
+    ['Backend y datos', ['Node', 'FastAPI', 'Cloudflare Workers', 'Supabase', 'PostgreSQL', 'Celery', 'Pandas']],
+    ['Calidad y despliegue', ['Pytest', 'Playwright', 'Maestro', 'Git y GitHub', 'EAS Build']],
+  ],
+  idiomasLista: 'Español nativo · Inglés intermedio',
+  enlaces: 'Encuéntrame en',
+} : {
+  title: 'About', etiqueta: 'About',
+  h1: 'I build AI software that does real work.',
+  description: 'Mauricio Mosquera, AI application developer in Bogotá: experience, education, skills and how he shipped his own app to the stores.',
+  bio: [
+    'I am Mauricio Mosquera, an AI application developer in Bogotá, Colombia. I build software with language models that does real work: agents with tools, vision, voice, simulation and automation, and I take it to production while managing cost, latency, security and privacy.',
+    'My biggest project is FinancyAI, a personal finance app with an AI assistant called Finn. I designed it, built it and shipped it to the App Store and Google Play. It was my degree project and was graded excellent.',
+    'Before coding I worked, and still work, with sensitive health-sector data. Those 9 years taught me something I apply to every project: people\'s information is protected by design, not as an afterthought.',
+  ],
+  experiencia: 'Experience', formacion: 'Education', habilidades: 'Skills', idiomas: 'Languages',
+  exp: [
+    ['2025 · now', 'AI application developer', 'Independent, remote. Creator of FinancyAI, InsightLab AI and Dojo SDD; websites for clients.'],
+    ['2017 · now', 'Data analyst, health sector', 'Bogotá. Started in data entry and grew into an analyst role, always handling sensitive data.'],
+  ],
+  edu: [
+    ['2027', 'Software Development Technologist', 'Universitaria Agustiniana, Bogotá. Coursework completed; graduation in March 2027.'],
+    ['2024', 'Google Cloud Computing Foundations', 'Google Cloud Academy with Universitaria Agustiniana. 4 courses, 40 hours.'],
+    ['2015', 'Computer Maintenance Technician', 'SENA.'],
+  ],
+  grupos: [
+    ['Applied AI', ['Claude API (tools and vision)', 'OpenAI', 'Whisper and voice', 'Agents', 'Claude Code']],
+    ['AI in production', ['Limits and guardrails', 'Token and cost control', 'p50/p95 latency', 'Consent and privacy']],
+    ['Languages', ['TypeScript', 'JavaScript', 'Python', 'SQL and PL/pgSQL', 'Kotlin', 'Swift']],
+    ['Mobile and frontend', ['React Native', 'Expo', 'React', 'Next.js', 'Astro', 'Tailwind']],
+    ['Backend and data', ['Node', 'FastAPI', 'Cloudflare Workers', 'Supabase', 'PostgreSQL', 'Celery', 'Pandas']],
+    ['Quality and deployment', ['Pytest', 'Playwright', 'Maestro', 'Git and GitHub', 'EAS Build']],
+  ],
+  idiomasLista: 'Spanish (native) · English (intermediate)',
+  enlaces: 'Find me on',
+};
+---
+<Base lang={lang} title={c.title} description={c.description} alternas={alternasDe('sobre')} type="profile" tipoPagina="AboutPage" migas={[{ nombre: lang === 'es' ? 'Inicio' : 'Home', ruta: ruta('inicio', lang) }]}>
+  <header class="contenedor cabeza-pagina">
+    <span class="etiqueta">{c.etiqueta}</span>
+    <h1>{c.h1}</h1>
+  </header>
+  <section class="contenedor seccion seccion--ajustada perfil" aria-label={c.title}>
+    <div class="perfil__tarjeta" aria-hidden="true">
+      <span class="perfil__sello">{PERFIL.iniciales}</span>
+      <span class="etiqueta">{PERFIL.ciudad}</span>
+    </div>
+    <div class="prosa">
+      {c.bio.map(p => <p>{p}</p>)}
+      <p class="acciones">
+        <a class="boton boton--borde" href={PERFIL.linkedin} target="_blank" rel="noopener me"><Icono nombre="linkedin" /> LinkedIn</a>
+        <a class="boton boton--borde" href={PERFIL.github} target="_blank" rel="noopener me"><Icono nombre="github" /> GitHub</a>
+        {PERFIL.cv && <a class="boton boton--tinta" href={PERFIL.cv} download><Icono nombre="descargar" /> {lang === 'es' ? 'Hoja de vida (PDF)' : 'Resume (PDF, in Spanish)'}</a>}
+      </p>
+    </div>
+  </section>
+  <section class="contenedor seccion seccion--ajustada dos-columnas" aria-label={`${c.experiencia} / ${c.formacion}`}>
+    <div>
+      <h2>{c.experiencia}</h2>
+      <ol class="linea-tiempo">{c.exp.map(([f, t, d]) => <li><span class="etiqueta texto-tenue">{f}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+    <div>
+      <h2>{c.formacion}</h2>
+      <ol class="linea-tiempo">{c.edu.map(([f, t, d]) => <li><span class="etiqueta texto-tenue">{f}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="contenedor seccion seccion--ajustada" aria-labelledby="habilidades-titulo">
+    <div class="seccion__cabeza"><h2 id="habilidades-titulo">{c.habilidades}</h2><p>{c.idiomas}: {c.idiomasLista}</p></div>
+    <div class="habilidades">
+      {c.grupos.map(([g, items]) => <div><h3>{g}</h3><div>{(items as string[]).map(i => <span class="chip">{i}</span>)}</div></div>)}
+    </div>
+  </section>
+  <Cierre lang={lang} />
+</Base>

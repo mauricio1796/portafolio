@@ -1,0 +1,10 @@
+// www.mauriciomosquera.com → mauriciomosquera.com (301), conservando la ruta y los parámetros.
+// Va aparte del sitio: los archivos estáticos no permiten redirigir por dominio.
+{
+  "name": "portafolio-www",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "www.mauriciomosquera.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import instrumentWoff2 from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { PERFIL } from '../data/perfil';
+import { personaSchema, sitioSchema, idPersona, idSitio, type Miga } from '../data/schema';
+import { LOCALE, OG_LOCALE, IDIOMAS, type Idioma, type Alternas } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+import { CSP_META } from '../../seguridad.mjs';
+
+interface Props {
+  lang: Idioma;
+  /** Título de la página sin el nombre (se agrega solo). */
+  title: string;
+  /** Título completo, si no se quiere el sufijo « · nombre». */
+  fullTitle?: string;
+  description: string;
+  alternas: Alternas;
+  /** Ruta de la imagen para redes (1200×630) dentro de public/ o una URL ya resuelta de astro:assets. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  /** Tipo de página para schema.org. */
+  tipoPagina?: 'WebPage' | 'ProfilePage' | 'AboutPage' | 'CollectionPage' | 'ContactPage' | 'ItemPage';
+  /** Migas de pan (sin incluir la página actual), para el BreadcrumbList. */
+  migas?: Miga[];
+  noindex?: boolean;
+  /** Nodos schema.org extra para esta página. */
+  schema?: Record<string, unknown>[];
+  /** Cabecera sobre el naranja del héroe (solo la portada). */
+  cabeceraSobreSenal?: boolean;
+}
+
+const {
+  lang, title, fullTitle, description, alternas, type = 'website', tipoPagina = 'WebPage', migas = [],
+  noindex = false, schema = [], cabeceraSobreSenal = false,
+  image = `/og/portafolio-${lang}.png`,
+  imageAlt = lang === 'es' ? `${PERFIL.nombre}, desarrollador de aplicaciones con IA` : `${PERFIL.nombre}, AI application developer`,
+} = Astro.props;
+const t = textos(lang);
+const site = Astro.site!;
+const pageTitle = fullTitle ?? (title.length + PERFIL.nombre.length + 3 <= 66 ? `${title} · ${PERFIL.nombre}` : title);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+const otroLocale = IDIOMAS.filter(l => l !== lang).map(l => OG_LOCALE[l]);
+
+const pagina: Record<string, unknown> = {
+  '@type': tipoPagina,
+  '@id': `${canonical}#pagina`,
+  url: canonical,
+  name: pageTitle,
+  description,
+  inLanguage: LOCALE[lang],
+  isPartOf: { '@id': idSitio(site) },
+  about: { '@id': idPersona(site) },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+  ...(tipoPagina === 'ProfilePage' || tipoPagina === 'AboutPage' ? { mainEntity: { '@id': idPersona(site) } } : {}),
+};
+if (migas.length) {
+  const items = [...migas, { nombre: title, ruta: Astro.url.pathname }];
+  pagina.breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.ruta, site).href })),
+  };
+}
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': [personaSchema(site, lang, alternas[lang]), sitioSchema(site), pagina, ...schema],
+};
+---
+<!doctype html>
+<html lang={LOCALE[lang]} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={CSP_META} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {IDIOMAS.map(l => <link rel="alternate" hreflang={LOCALE[l]} href={new URL(alternas[l], site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternas.es, site).href} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="theme-color" content="#f2774a" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content={PERFIL.nombre} />
+
+    <link rel="preload" href={instrumentWoff2} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={PERFIL.nombre} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {otroLocale.map(l => <meta property="og:locale:alternate" content={l} />)}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {type === 'profile' && <meta property="profile:first_name" content="Mauricio" />}
+    {type === 'profile' && <meta property="profile:last_name" content="Mosquera" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <JsonLd data={grafo} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{t.saltar}</a>
+    <Cabecera lang={lang} alternas={alternas} sobreSenal={cabeceraSobreSenal} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie lang={lang} />
+  </body>
+</html>
+
+<script>
+  import '../scripts/sitio';
+</script>

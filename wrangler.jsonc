@@ -1,0 +1,16 @@
+// Publicación en Cloudflare: Worker solo con archivos estáticos (dist/), igual que el sitio de FinancyAI.
+// Cloudflare lee dist/_headers y dist/_redirects. www se redirige aparte (redireccion-www/).
+// Uso: npm run publicar (compila, prueba y publica también la redirección de www).
+{
+  "name": "portafolio-sitio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /es/proyectos → /es/proyectos/, como trailingSlash: 'always' de Astro.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "mauriciomosquera.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Cierre from '../components/Cierre.astro';
+import { pasosDe } from '../data/proceso';
+import { alternasDe, ruta as rutaDe, rutaProyecto, type Idioma } from '../i18n/rutas';
+import ruta from '../assets/proyectos/dojo-sdd/panel-ruta.jpg';
+import competencias from '../assets/proyectos/dojo-sdd/panel-competencias.jpg';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const pasos = pasosDe(lang);
+const c = lang === 'es' ? {
+  title: 'Cómo trabajo con IA', etiqueta: 'Proceso', pasosTitulo: 'Las cinco etapas',
+  h1: 'IA para avanzar rápido. Proceso para que funcione en producción.',
+  intro: 'Uso Claude Code todos los días, con skills, hooks y subagentes propios. Pero la IA no decide qué construir, ni qué es suficientemente bueno: eso lo decido yo, con un método.',
+  description: 'Cómo trabaja Mauricio Mosquera con IA: especificación primero, pruebas, revisión con agentes y métricas. Un proceso para llevar software con IA a producción.',
+  laIA: 'La IA', yo: 'Yo',
+  herramientas: 'Herramientas de todos los días',
+  dojo: 'El método, convertido en sistema',
+  dojoTexto: 'Dojo SDD es un entorno que armé dentro de Claude Code para practicar este flujo con retos realistas: un guardián impide saltarse la especificación, subagentes evalúan con evidencia y un panel muestra el progreso por competencias.',
+  dojoLink: 'Ver el caso de Dojo SDD',
+  altRuta: 'Panel de Dojo SDD: ruta de retos por niveles, de junior a senior.',
+  altComp: 'Panel de Dojo SDD: radar de competencias evaluadas con evidencia.',
+  principios: 'Principios',
+  lista: [
+    ['Especificar antes de programar', 'Una spec corta evita semanas de retrabajo, con o sin IA.'],
+    ['La IA propone, yo decido', 'Arquitectura, seguridad, costos y alcance son decisiones humanas.'],
+    ['Pruebas como contrato', 'Si no hay prueba, no está terminado.'],
+    ['Costos de IA a la vista', 'Límites por usuario, estimaciones antes de ejecutar y modelos del tamaño justo.'],
+    ['Privacidad por defecto', 'Datos mínimos, consentimiento explícito y nada sensible donde no debe estar.'],
+  ],
+} : {
+  title: 'How I work with AI', etiqueta: 'Process', pasosTitulo: 'The five stages',
+  h1: 'AI to move fast. Process to make it work in production.',
+  intro: 'I use Claude Code every day, with my own skills, hooks and subagents. But AI does not decide what to build or what is good enough: I do, with a method.',
+  description: 'How Mauricio Mosquera works with AI: spec first, tests, agent reviews and metrics. A process to take AI-built software to production.',
+  laIA: 'AI', yo: 'Me',
+  herramientas: 'Everyday tools',
+  dojo: 'The method, turned into a system',
+  dojoTexto: 'Dojo SDD is an environment I built inside Claude Code to practice this workflow with realistic challenges: a guard prevents skipping the spec, subagents grade with evidence and a dashboard shows progress by competency.',
+  dojoLink: 'Read the Dojo SDD case study',
+  altRuta: 'Dojo SDD dashboard: challenge path by level, from junior to senior.',
+  altComp: 'Dojo SDD dashboard: radar of competencies graded with evidence.',
+  principios: 'Principles',
+  lista: [
+    ['Specify before coding', 'A short spec saves weeks of rework, with or without AI.'],
+    ['AI proposes, I decide', 'Architecture, security, cost and scope are human decisions.'],
+    ['Tests as a contract', 'If there is no test, it is not done.'],
+    ['AI costs in plain sight', 'Per-user limits, estimates before running and right-sized models.'],
+    ['Privacy by default', 'Minimal data, explicit consent and nothing sensitive where it does not belong.'],
+  ],
+};
+const herramientas = ['Claude Code', 'Claude API', 'OpenAI', 'Whisper', 'Playwright', 'Pytest', 'Supabase', 'Cloudflare', 'Expo EAS', 'GitHub'];
+---
+<Base lang={lang} title={c.title} description={c.description} alternas={alternasDe('proceso')} migas={[{ nombre: lang === 'es' ? 'Inicio' : 'Home', ruta: rutaDe('inicio', lang) }]}>
+  <header class="contenedor cabeza-pagina">
+    <span class="etiqueta">{c.etiqueta}</span>
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+  </header>
+
+  <section class="seccion proceso" aria-labelledby="pasos-titulo">
+    <div class="contenedor">
+      <h2 id="pasos-titulo" class="visualmente-oculto">{c.pasosTitulo}</h2>
+      <ol class="pasos">
+        {pasos.map(p => (
+          <li class="paso" data-aparecer>
+            <div>
+              <h3>{p.titulo}</h3>
+              {p.detalle && <p class="paso__nota">{p.detalle}</p>}
+            </div>
+            <div class="paso__detalle">
+              <p><span class="paso__quien">{c.laIA}</span>{p.ia}</p>
+              <p><span class="paso__quien">{c.yo}</span><strong>{p.yo}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="dojo-titulo">
+    <div class="contenedor insignia">
+      <div class="galeria galeria--dos" data-aparecer>
+        <div class="navegador"><div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span></div><Image src={ruta} alt={c.altRuta} widths={[640, 960]} sizes="(max-width: 900px) 92vw, 560px" loading="lazy" /></div>
+        <div class="navegador"><div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span></div><Image src={competencias} alt={c.altComp} widths={[640, 960]} sizes="(max-width: 900px) 92vw, 560px" loading="lazy" /></div>
+      </div>
+      <div class="insignia__texto" data-aparecer>
+        <h2 id="dojo-titulo" class="insignia__titulo">{c.dojo}</h2>
+        <p>{c.dojoTexto}</p>
+        <p><a class="enlace-flecha" href={rutaProyecto('dojo-sdd', lang)}>{c.dojoLink} <Icono nombre="flecha" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--ajustada" aria-labelledby="principios-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza"><h2 id="principios-titulo">{c.principios}</h2></div>
+      <ol class="linea-tiempo">
+        {c.lista.map(([titulo, texto], n) => <li><span class="etiqueta texto-tenue">{String(n + 1).padStart(2, '0')}</span><div><h3>{titulo}</h3><p>{texto}</p></div></li>)}
+      </ol>
+      <h3 class="subtitulo">{c.herramientas}</h3>
+      <div class="fila__meta">{herramientas.map(h => <span class="chip">{h}</span>)}</div>
+    </div>
+  </section>
+  <Cierre lang={lang} />
+</Base>

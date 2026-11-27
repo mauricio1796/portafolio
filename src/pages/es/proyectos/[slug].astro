@@ -1,0 +1,11 @@
+---
+import VistaCaso from '../../../views/VistaCaso.astro';
+import { proyectosDe } from '../../../data/proyectos';
+
+export async function getStaticPaths() {
+  const proyectos = await proyectosDe('es');
+  return proyectos.map(proyecto => ({ params: { slug: proyecto.data.slug }, props: { proyecto } }));
+}
+const { proyecto } = Astro.props;
+---
+<VistaCaso lang="es" proyecto={proyecto} />

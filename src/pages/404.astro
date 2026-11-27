@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { alternasDe } from '../i18n/rutas';
+---
+<Base lang="es" title="Página no encontrada" description="Esta página no existe o cambió de lugar. Vuelve al inicio del portafolio de Mauricio Mosquera para ver sus proyectos." alternas={alternasDe('inicio')} noindex>
+  <section class="contenedor error">
+    <p class="etiqueta texto-tenue">404</p>
+    <h1>Esta página no existe.</h1>
+    <p lang="en" class="texto-tenue">This page does not exist.</p>
+    <div class="acciones">
+      <a class="boton boton--tinta" href="/es/">Ir al inicio</a>
+      <a class="boton boton--borde" href="/en/" lang="en">Go home</a>
+    </div>
+  </section>
+</Base>

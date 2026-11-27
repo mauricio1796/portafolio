@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import VideoClip from '../components/VideoClip.astro';
+import Telefono from '../components/Telefono.astro';
+import FilaProyecto from '../components/FilaProyecto.astro';
+import Cierre from '../components/Cierre.astro';
+import { proyectosDe } from '../data/proyectos';
+import { pasosDe, serviciosDe } from '../data/proceso';
+import { ruta, rutaProyecto, alternasDe, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+import reelPoster from '../assets/proyectos/portada/reel-poster.jpg';
+import verticalPoster from '../assets/proyectos/financyai/heroe-vertical-poster.jpg';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const t = textos(lang);
+const proyectos = await proyectosDe(lang);
+const insignia = proyectos.find(p => p.data.destacado)!;
+const resto = proyectos.filter(p => p !== insignia);
+const pasos = pasosDe(lang);
+const servicios = serviciosDe(lang);
+const tiendas = insignia.data.enlaces.filter(e => /apple|google/.test(e.url));
+
+const c = lang === 'es' ? {
+  title: 'Desarrollador de aplicaciones con IA',
+  fullTitle: 'Mauricio Mosquera · Desarrollador de aplicaciones con IA en Bogotá',
+  description: 'Portafolio de Mauricio Mosquera: apps móviles, webs y agentes con IA que ya funcionan en producción. Casos de estudio con video, código y proceso.',
+  kicker: ['Desarrollador de aplicaciones con IA', 'Bogotá, Colombia'],
+  h1: 'Construyo productos reales con IA, de la idea a la tienda de apps.',
+  bajada: 'Apps móviles, webs y agentes que ya funcionan en producción. La IA me da velocidad; mi criterio hace que todo sea seguro, medible y fácil de mantener.',
+  verProyectos: 'Ver proyectos', hablemos: 'Hablemos',
+  prueba: 'FinancyAI, mi app de finanzas personales con IA, ya está publicada en',
+  reelAlt: 'Recorrido por varios proyectos: el sitio de FinancyAI, InsightLab AI, el panel de Dojo SDD y dos sitios para clientes.',
+  telAlt: 'Animación de FinancyAI: Finn responde en el chat cuánto queda del presupuesto.',
+  insigniaEtiqueta: 'Proyecto insignia',
+  trabajo: 'Más trabajo seleccionado', trabajoIntro: 'Herramientas de IA, plataformas de datos y sitios para negocios reales. Cada uno con su caso de estudio, video y decisiones técnicas.',
+  todos: 'Ver todos los proyectos',
+  proceso: 'Cómo trabajo con IA', procesoIntro: 'La IA escribe mucho código. Lo que la vuelve confiable es el proceso alrededor: especificar, probar, revisar y medir.',
+  procesoLink: 'Ver el proceso completo', laIA: 'La IA', yo: 'Yo',
+  servicios: 'Qué puedo hacer por ti', serviciosIntro: 'Para empresas que necesitan desarrollo con IA y para negocios que quieren crecer con tecnología.',
+  plazo: 'Plazo típico', serviciosLink: 'Ver servicios',
+} : {
+  title: 'AI application developer',
+  fullTitle: 'Mauricio Mosquera · AI Application Developer in Bogotá',
+  description: 'Portfolio of Mauricio Mosquera: mobile apps, websites and AI agents already running in production. Case studies with video, code and process.',
+  kicker: ['AI application developer', 'Bogotá, Colombia'],
+  h1: 'I build real products with AI, from idea to app store.',
+  bajada: 'Mobile apps, websites and agents already running in production. AI gives me speed; my judgment keeps everything secure, measurable and easy to maintain.',
+  verProyectos: 'See projects', hablemos: "Let's talk",
+  prueba: 'FinancyAI, my AI personal finance app, is live on',
+  reelAlt: 'Walkthrough of several projects: the FinancyAI website, InsightLab AI, the Dojo SDD dashboard and two client websites.',
+  telAlt: 'FinancyAI animation: Finn answers in the chat how much budget is left.',
+  insigniaEtiqueta: 'Flagship project',
+  trabajo: 'More selected work', trabajoIntro: 'AI tooling, data platforms and websites for real businesses. Each one with its case study, video and technical decisions.',
+  todos: 'See all projects',
+  proceso: 'How I work with AI', procesoIntro: 'AI writes a lot of code. What makes it reliable is the process around it: specify, test, review and measure.',
+  procesoLink: 'See the full process', laIA: 'AI', yo: 'Me',
+  servicios: 'What I can do for you', serviciosIntro: 'For companies that need AI development and for businesses that want to grow with technology.',
+  plazo: 'Typical timeline', serviciosLink: 'See services',
+};
+---
+<Base lang={lang} title={c.title} fullTitle={c.fullTitle} description={c.description} alternas={alternasDe('inicio')} cabeceraSobreSenal type="profile" tipoPagina="ProfilePage">
+  <section class="heroe" aria-labelledby="heroe-titulo">
+    <div class="contenedor">
+      <div class="heroe__rejilla">
+        <div>
+          <p class="heroe__kicker etiqueta">{c.kicker.map(k => <span>{k}</span>)}</p>
+          <h1 id="heroe-titulo">{c.h1}</h1>
+          <p class="heroe__bajada">{c.bajada}</p>
+          <div class="acciones">
+            <a class="boton boton--tinta" href={ruta('proyectos', lang)}>{c.verProyectos} <Icono nombre="flecha" /></a>
+            <a class="boton boton--borde" href={ruta('contacto', lang)}>{c.hablemos}</a>
+          </div>
+        </div>
+        <div class="heroe__medios">
+          <div class="heroe__pantalla">
+            <VideoClip src="/video/portada/reel" poster={reelPoster} ancho={1280} alto={800} alt={c.reelAlt} lang={lang} prioridad />
+          </div>
+          <div class="heroe__telefono telefono">
+            <VideoClip src="/video/financyai/heroe-vertical" poster={verticalPoster} ancho={540} alto={960} alt={c.telAlt} lang={lang} prioridad />
+          </div>
+        </div>
+      </div>
+      <p class="heroe__prueba">
+        <span>{c.prueba}</span>
+        {tiendas.map(e => (
+          <a class="enlace-flecha" href={e.url} target="_blank" rel="noopener">
+            <Icono nombre={/apple/.test(e.url) ? 'apple' : 'android'} />{e.etiqueta}<span class="visualmente-oculto"> {t.abreEnNuevaPestana}</span>
+          </a>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="insignia-titulo">
+    <div class="contenedor insignia">
+      <div class="insignia__medios" data-aparecer>
+        {insignia.data.telefonos.map((tel, i) => <Telefono src={tel.imagen} alt={tel.alt} width={230} eager={i === 1} />)}
+      </div>
+      <div class="insignia__texto" data-aparecer>
+        <p class="etiqueta texto-tenue">{c.insigniaEtiqueta} · {insignia.data.anio}</p>
+        <h2 id="insignia-titulo" class="insignia__titulo">{insignia.data.titulo}</h2>
+        <p class="caso-cabeza__resumen">{insignia.data.resumen}</p>
+        <ul class="datos datos--compactos">
+          {insignia.data.datos.slice(0, 4).map(d => <li><span class="datos__valor">{d.valor}</span><span class="datos__etiqueta">{d.etiqueta}</span></li>)}
+        </ul>
+        <div class="acciones">
+          <a class="boton boton--tinta" href={rutaProyecto(insignia.data.slug, lang)}>{t.verCaso} <Icono nombre="flecha" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--ajustada" aria-labelledby="trabajo-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="trabajo-titulo">{c.trabajo}</h2>
+        <p>{c.trabajoIntro}</p>
+      </div>
+      <ol class="indice">
+        {resto.map((p, i) => <FilaProyecto proyecto={p} numero={i + 2} lang={lang} />)}
+      </ol>
+      <p class="mas"><a class="enlace-flecha" href={ruta('proyectos', lang)}>{c.todos} <Icono nombre="flecha" /></a></p>
+    </div>
+  </section>
+
+  <section class="seccion proceso" aria-labelledby="proceso-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="proceso-titulo">{c.proceso}</h2>
+        <p>{c.procesoIntro}</p>
+      </div>
+      <ol class="pasos">
+        {pasos.map(p => (
+          <li class="paso" data-aparecer>
+            <h3>{p.titulo}</h3>
+            <div class="paso__detalle">
+              <p><span class="paso__quien">{c.laIA}</span>{p.ia}</p>
+              <p><span class="paso__quien">{c.yo}</span><strong>{p.yo}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mas"><a class="enlace-flecha" href={ruta('proceso', lang)}>{c.procesoLink} <Icono nombre="flecha" /></a></p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="servicios-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <h2 id="servicios-titulo">{c.servicios}</h2>
+        <p>{c.serviciosIntro}</p>
+      </div>
+      <ul class="servicios">
+        {servicios.map(s => (
+          <li class="servicio" data-aparecer>
+            <h3>{s.titulo}</h3>
+            <div>
+              <p>{s.para}</p>
+              <ul>{s.incluye.map(i => <li>{i}</li>)}</ul>
+            </div>
+            <p class="servicio__plazo">{c.plazo}<strong>{s.plazo}</strong></p>
+          </li>
+        ))}
+      </ul>
+      <p class="mas"><a class="enlace-flecha" href={ruta('servicios', lang)}>{c.serviciosLink} <Icono nombre="flecha" /></a></p>
+    </div>
+  </section>
+
+  <Cierre lang={lang} />
+</Base>

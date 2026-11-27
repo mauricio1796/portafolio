@@ -1,0 +1,48 @@
+---
+// Clip de pantalla mudo y en bucle. No usa autoplay: el script lo reproduce solo cuando está a la vista
+// y el usuario no pidió menos movimiento; si no, queda el póster y el botón para reproducirlo.
+// Con `controles` se usa para demos más largos: sin bucle y con los controles del navegador.
+// La descripción va en un <figcaption> oculto visualmente, para lectores de pantalla.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from './Icono.astro';
+import type { Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props {
+  src: string;
+  poster: ImageMetadata;
+  ancho: number;
+  alto: number;
+  alt: string;
+  lang: Idioma;
+  class?: string;
+  controles?: boolean;
+  /** Para el clip visible al cargar la página: el póster se pide con prioridad. */
+  prioridad?: boolean;
+}
+const { src, poster, ancho, alto, alt, lang, class: cls, controles = false, prioridad = false } = Astro.props;
+const t = textos(lang);
+const posterOpt = await getImage({ src: poster, width: Math.min(ancho, 1280), format: 'webp', quality: 72 });
+---
+{controles ? (
+  <figure class:list={['demo', cls]}>
+    <video controls preload="none" playsinline poster={posterOpt.src} width={ancho} height={alto}>
+      <source src={`${src}.webm`} type="video/webm" />
+      <source src={`${src}.mp4`} type="video/mp4" />
+    </video>
+    <figcaption class="visualmente-oculto">{alt}</figcaption>
+  </figure>
+) : (
+  <figure class:list={['clip', cls]} data-clip data-pausado>
+    <video muted loop playsinline preload={prioridad ? 'metadata' : 'none'} poster={posterOpt.src} width={ancho} height={alto}>
+      <source src={`${src}.webm`} type="video/webm" />
+      <source src={`${src}.mp4`} type="video/mp4" />
+    </video>
+    <button class="clip__pausa" type="button" aria-label={t.reanudar} data-etiqueta-pausar={t.pausar} data-etiqueta-reanudar={t.reanudar}>
+      <Icono nombre="pausa" class="icono-pausa" />
+      <Icono nombre="play" class="icono-play" />
+    </button>
+    <figcaption class="visualmente-oculto">{alt}</figcaption>
+  </figure>
+)}

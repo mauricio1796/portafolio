@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import FilaProyecto from '../components/FilaProyecto.astro';
+import Cierre from '../components/Cierre.astro';
+import { proyectosDe } from '../data/proyectos';
+import { alternasDe, ruta, rutaProyecto, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const t = textos(lang);
+const proyectos = await proyectosDe(lang);
+const tipos = [...new Set(proyectos.flatMap(p => p.data.tipo))];
+const c = lang === 'es' ? {
+  title: 'Proyectos', etiqueta: 'Proyectos',
+  h1: 'Productos publicados, herramientas de IA y webs para clientes.',
+  intro: 'Cada proyecto tiene su caso de estudio: el problema, las decisiones técnicas, cómo usé la IA y video del producto funcionando.',
+  description: 'Proyectos de Mauricio Mosquera: FinancyAI y su estudio de métricas con agentes, Dojo SDD, InsightLab AI y software para negocios, con video y casos de estudio.',
+  filtrar: 'Filtrar por tipo', todos: 'Todos', aviso: '{n} proyectos',
+} : {
+  title: 'Projects', etiqueta: 'Projects',
+  h1: 'Shipped products, AI tooling and websites for clients.',
+  intro: 'Every project has a case study: the problem, the technical decisions, how I used AI and video of the product running.',
+  description: 'Projects by Mauricio Mosquera: FinancyAI and its AI-agent metrics studio, Dojo SDD, InsightLab AI and software for businesses, with videos and case studies.',
+  filtrar: 'Filter by type', todos: 'All', aviso: '{n} projects',
+};
+const lista = {
+  '@type': 'ItemList',
+  name: c.title,
+  itemListElement: proyectos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.titulo, url: new URL(rutaProyecto(p.data.slug, lang), Astro.site).href })),
+};
+---
+<Base lang={lang} title={c.title} description={c.description} alternas={alternasDe('proyectos')} tipoPagina="CollectionPage" migas={[{ nombre: lang === 'es' ? 'Inicio' : 'Home', ruta: ruta('inicio', lang) }]} schema={[lista]}>
+  <header class="contenedor cabeza-pagina">
+    <span class="etiqueta">{c.etiqueta}</span>
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+  </header>
+  <section class="contenedor seccion seccion--ajustada" aria-label={c.title}>
+    <div class="filtros" role="group" aria-label={c.filtrar}>
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">{c.todos}</button>
+      {tipos.map(tp => <button class="filtro" type="button" data-filtro={tp} aria-pressed="false">{t.tipo[tp]}</button>)}
+    </div>
+    <p class="visualmente-oculto" aria-live="polite" data-filtro-aviso data-plantilla={c.aviso}></p>
+    <ol class="indice">
+      {proyectos.map((p, i) => <FilaProyecto proyecto={p} numero={i + 1} lang={lang} />)}
+    </ol>
+  </section>
+  <Cierre lang={lang} />
+</Base>

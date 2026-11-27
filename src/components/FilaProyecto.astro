@@ -1,0 +1,36 @@
+---
+// Una fila del índice de proyectos: número, título, resumen, etiquetas y una imagen a la derecha.
+// La fila entera es un enlace, así que el medio es una imagen fija (el video vive en el caso de estudio).
+import { Image } from 'astro:assets';
+import type { Proyecto } from '../data/proyectos';
+import Telefono from './Telefono.astro';
+import { rutaProyecto, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props { proyecto: Proyecto; numero: number; lang: Idioma }
+const { proyecto, numero, lang } = Astro.props;
+const d = proyecto.data;
+const t = textos(lang);
+const imagen = d.portada;
+---
+<li class="indice__item" data-tipos={d.tipo.join(' ')} data-aparecer>
+  <a class="fila" href={rutaProyecto(d.slug, lang)}>
+    <span class="fila__num" aria-hidden="true">{String(numero).padStart(2, '0')}</span>
+    <div>
+      <h3 class="fila__titulo">{d.titulo}</h3>
+      <p class="fila__resumen">{d.resumen}</p>
+      <div class="fila__meta">
+        <span class={`chip estado estado--${d.estado}`}>{t.estado[d.estado]}</span>
+        {d.tipo.map(tp => <span class="chip">{t.tipo[tp]}</span>)}
+        <span class="chip">{d.anio}</span>
+      </div>
+    </div>
+    {!d.clip && d.telefonos.length >= 2 ? (
+      <div class="fila__medio fila__medio--telefono">
+        {d.telefonos.slice(0, 2).map(tel => <Telefono src={tel.imagen} alt={tel.alt} width={170} />)}
+      </div>
+    ) : (
+      <div class="fila__medio"><Image src={imagen} alt={d.portadaAlt} widths={[480, 720, 960]} sizes="(max-width: 760px) 90vw, 480px" loading="lazy" /></div>
+    )}
+  </a>
+</li>

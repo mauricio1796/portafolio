@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { PERFIL } from '../data/perfil';
+import { alternasDe, ruta, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const t = textos(lang);
+const c = lang === 'es' ? {
+  title: 'Contacto', etiqueta: 'Contacto',
+  h1: 'Hablemos de lo que quieres construir.',
+  intro: 'Escríbeme con una idea, un problema de tu negocio o una vacante. Respondo en menos de dos días hábiles.',
+  description: 'Contacta a Mauricio Mosquera para proyectos de software con IA, apps móviles, webs o automatización con agentes. Trabajo remoto desde Bogotá, Colombia.',
+  ayuda: 'Para avanzar más rápido, cuéntame: qué quieres lograr, para quién es, si ya tienes algo construido y para cuándo lo necesitas.',
+  correo: 'Correo',
+  cv: 'Descargar hoja de vida (PDF)',
+} : {
+  title: 'Contact', etiqueta: 'Contact',
+  h1: "Let's talk about what you want to build.",
+  intro: 'Reach out with an idea, a business problem or a job opening. I reply within two business days.',
+  description: 'Contact Mauricio Mosquera for AI software projects, mobile apps, websites or automation with agents. Remote work from Bogotá, Colombia.',
+  ayuda: 'To move faster, tell me: what you want to achieve, who it is for, whether something is already built and when you need it.',
+  correo: 'Email',
+  cv: 'Download resume (PDF, in Spanish)',
+};
+const canales = [
+  ...(PERFIL.correo ? [{ nombre: c.correo, detalle: PERFIL.correo, url: `mailto:${PERFIL.correo}`, icono: 'correo' as const, externo: false }] : []),
+  { nombre: 'LinkedIn', detalle: 'Mauricio Mosquera', url: PERFIL.linkedin, icono: 'linkedin' as const, externo: true },
+  { nombre: 'GitHub', detalle: '@mauricio1796', url: PERFIL.github, icono: 'github' as const, externo: true },
+];
+---
+<Base lang={lang} title={c.title} description={c.description} alternas={alternasDe('contacto')} tipoPagina="ContactPage" migas={[{ nombre: lang === 'es' ? 'Inicio' : 'Home', ruta: ruta('inicio', lang) }]}>
+  <header class="contenedor cabeza-pagina">
+    <span class="etiqueta">{c.etiqueta}</span>
+    <h1>{c.h1}</h1>
+    <p>{c.intro}</p>
+  </header>
+  <section class="contenedor seccion seccion--ajustada" aria-label={c.title}>
+    <ul class="canales">
+      {canales.map(k => (
+        <li>
+          <a class="canal" href={k.url} {...(k.externo ? { target: '_blank', rel: 'noopener me' } : {})}>
+            <span><span class="etiqueta texto-tenue">{k.nombre}</span><br /><strong>{k.detalle}</strong>{k.externo && <span class="visualmente-oculto"> {t.abreEnNuevaPestana}</span>}</span>
+            <Icono nombre="externo" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="nota-contacto">{c.ayuda}</p>
+    {PERFIL.cv && <p class="mas"><a class="boton boton--borde" href={PERFIL.cv} download><Icono nombre="descargar" /> {c.cv}</a></p>}
+  </section>
+</Base>

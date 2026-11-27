@@ -1,0 +1,39 @@
+---
+import Icono from './Icono.astro';
+import { PERFIL } from '../data/perfil';
+import { ruta, otroIdioma, type Idioma, type Alternas, type ClaveRuta } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props { lang: Idioma; alternas: Alternas; sobreSenal?: boolean }
+const { lang, alternas, sobreSenal = false } = Astro.props;
+const t = textos(lang);
+const otro = otroIdioma(lang);
+const actual = Astro.url.pathname;
+const items: [ClaveRuta, string][] = [
+  ['proyectos', t.nav.proyectos],
+  ['proceso', t.nav.proceso],
+  ['servicios', t.nav.servicios],
+  ['sobre', t.nav.sobre],
+  ['contacto', t.nav.contacto],
+];
+---
+<header class:list={['cabecera', { 'cabecera--sobre-senal': sobreSenal }]} data-cabecera>
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href={ruta('inicio', lang)}>
+      <span class="marca__sello" aria-hidden="true">{PERFIL.iniciales}</span>
+      <span class="marca__nombre">{PERFIL.nombre}</span>
+    </a>
+    <nav class="nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      <ul class="nav__lista" id="menu-principal">
+        {items.map(([clave, texto]) => {
+          const href = ruta(clave, lang);
+          return <li><a href={href} aria-current={actual.startsWith(href) ? 'page' : undefined}>{texto}</a></li>;
+        })}
+      </ul>
+      <a class="idioma" href={alternas[otro]} hreflang={otro} lang={otro}><span aria-hidden="true">{t.idiomaCorto}</span><span class="visualmente-oculto">{t.cambiarIdioma}</span></a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu>
+        <Icono nombre="menu" /><span>{t.menu}</span>
+      </button>
+    </nav>
+  </div>
+</header>

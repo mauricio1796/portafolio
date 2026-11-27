@@ -1,0 +1,44 @@
+---
+import { PERFIL } from '../data/perfil';
+import { ruta, type Idioma } from '../i18n/rutas';
+import { textos } from '../i18n/textos';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const t = textos(lang);
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div>
+        <p class="marca"><span class="marca__sello" aria-hidden="true">{PERFIL.iniciales}</span><span class="marca__nombre">{PERFIL.nombre}</span></p>
+        <p class="texto-pie">{t.rol} · {PERFIL.ciudad}</p>
+      </div>
+      <div>
+        <p class="etiqueta pie__titulo">{t.pie.explorar}</p>
+        <ul>
+          <li><a href={ruta('proyectos', lang)}>{t.nav.proyectos}</a></li>
+          <li><a href={ruta('proceso', lang)}>{t.nav.proceso}</a></li>
+          <li><a href={ruta('servicios', lang)}>{t.nav.servicios}</a></li>
+          <li><a href={ruta('laboratorio', lang)}>{t.pie.laboratorio}</a></li>
+          <li><a href={ruta('sobre', lang)}>{t.nav.sobre}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="etiqueta pie__titulo">{t.pie.enlaces}</p>
+        <ul>
+          {PERFIL.correo && <li><a href={`mailto:${PERFIL.correo}`}>{PERFIL.correo}</a></li>}
+          <li><a href={PERFIL.linkedin} rel="noopener me" target="_blank">LinkedIn</a></li>
+          <li><a href={PERFIL.github} rel="noopener me" target="_blank">GitHub</a></li>
+          <li><a href={PERFIL.financyai} rel="noopener" target="_blank">FinancyAI</a></li>
+          {PERFIL.cv && <li><a href={PERFIL.cv} download>{t.pie.cv}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <p>© {anio} {PERFIL.nombre}. {t.pie.derechos}</p>
+      <p>{t.pie.hecho}</p>
+    </div>
+  </div>
+</footer>

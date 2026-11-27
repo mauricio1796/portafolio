@@ -1,0 +1,34 @@
+{
+  "name": "portafolio",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Portafolio personal bilingüe (ES/EN): proyectos, casos de estudio y proceso de desarrollo con IA. Astro, estático.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/servir.mjs",
+    "check": "astro check",
+    "test": "node scripts/verificar.mjs",
+    "medios:capturar": "node scripts/medios/capturar.mjs",
+    "medios:comprimir": "node scripts/medios/comprimir.mjs",
+    "publicar": "npm run build && npm test && npx --yes wrangler@4.149.0 deploy && npx --yes wrangler@4.149.0 deploy --config redireccion-www/wrangler.jsonc",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/instrument-sans": "5.3.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "ffmpeg-static": "5.3.0",
+    "html-validate": "11.23.0",
+    "playwright": "1.65.1",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+# Grabaciones sin procesar: solo se versiona lo comprimido en public/video y src/assets
+medios-crudos/
+.env*
+*.log

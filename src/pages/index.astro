@@ -1,0 +1,14 @@
+---
+// La raíz redirige a /es/ desde _redirects. Esta página solo se ve si un servidor no aplica la redirección.
+import Base from '../layouts/Base.astro';
+import { alternasDe } from '../i18n/rutas';
+---
+<Base lang="es" title="Elige idioma / Choose language" description="Portafolio de Mauricio Mosquera, desarrollador de aplicaciones con IA. Portfolio of Mauricio Mosquera, AI application developer." alternas={alternasDe('inicio')} noindex>
+  <section class="contenedor error">
+    <h1>Hola · Hi</h1>
+    <div class="acciones">
+      <a class="boton boton--tinta" href="/es/" hreflang="es">Español</a>
+      <a class="boton boton--borde" href="/en/" hreflang="en" lang="en">English</a>
+    </div>
+  </section>
+</Base>

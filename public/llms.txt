@@ -1,0 +1,31 @@
+# Mauricio Mosquera · Desarrollador de aplicaciones con IA
+
+> Portafolio bilingüe (español e inglés) de Mauricio Mosquera, desarrollador de aplicaciones con inteligencia artificial en Bogotá, Colombia. Construye apps móviles, webs y agentes de IA que funcionan en producción, con un proceso de desarrollo guiado por especificaciones, pruebas y revisión con agentes. Disponible para empleo remoto y proyectos freelance.
+
+Contacto: mauriciomosquera1796@gmail.com · [LinkedIn](https://www.linkedin.com/in/mauricio-mosquera-8820b3332) · [GitHub](https://github.com/mauricio1796) · [Hoja de vida en PDF](https://mauriciomosquera.com/cv/mauricio-mosquera-hoja-de-vida.pdf)
+
+## Proyectos
+
+- [FinancyAI](https://mauriciomosquera.com/es/proyectos/financyai/): app móvil de finanzas personales con Finn, un asistente de IA; publicada en App Store y Google Play. React Native, Expo, Supabase, Cloudflare, Claude API.
+- [Estudio de métricas y contenido de FinancyAI](https://mauriciomosquera.com/es/proyectos/agencia-financyai/): tablero con cuatro agentes de Claude que producen, programan y miden videos cortos para TikTok e Instagram, con aprobación humana.
+- [Dojo SDD](https://mauriciomosquera.com/es/proyectos/dojo-sdd/): entorno dentro de Claude Code con skills, subagentes y hooks para aprender desarrollo guiado por especificaciones.
+- [InsightLab AI](https://mauriciomosquera.com/es/proyectos/insightlab-ai/): laboratorio de investigación con encuestas simuladas por IA, estadística reproducible e informes. FastAPI, Next.js, Celery, PostgreSQL.
+- [La Casa el Barbero](https://mauriciomosquera.com/es/proyectos/la-casa-el-barbero/): sitio web para una barbería de Bogotá y diseño de un SaaS de gestión con agenda, caja, liquidación de barberos y WhatsApp.
+- [TechMax](https://mauriciomosquera.com/es/proyectos/techmax/): landing de conversión para una fábrica de sweaters personalizados.
+
+## Páginas
+
+- [Inicio](https://mauriciomosquera.com/es/)
+- [Cómo trabajo con IA](https://mauriciomosquera.com/es/como-trabajo/)
+- [Servicios](https://mauriciomosquera.com/es/servicios/)
+- [Sobre mí](https://mauriciomosquera.com/es/sobre-mi/)
+- [Contacto](https://mauriciomosquera.com/es/contacto/)
+
+## English
+
+- [Home](https://mauriciomosquera.com/en/)
+- [Projects](https://mauriciomosquera.com/en/projects/)
+- [How I work with AI](https://mauriciomosquera.com/en/how-i-work/)
+- [Services](https://mauriciomosquera.com/en/services/)
+- [About](https://mauriciomosquera.com/en/about/)
+- [Contact](https://mauriciomosquera.com/en/contact/)

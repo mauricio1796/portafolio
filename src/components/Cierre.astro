@@ -1,0 +1,20 @@
+---
+import Icono from './Icono.astro';
+import { ruta, type Idioma } from '../i18n/rutas';
+
+interface Props { lang: Idioma }
+const { lang } = Astro.props;
+const t = lang === 'es'
+  ? { titulo: '¿Tienes una idea que merece existir?', texto: 'Cuéntame qué quieres construir. Te respondo con un plan concreto, tiempos realistas y cómo usaría la IA para llegar antes.', cta: 'Hablemos', proyectos: 'Ver proyectos' }
+  : { titulo: 'Got an idea that deserves to exist?', texto: 'Tell me what you want to build. I will reply with a concrete plan, realistic timelines and how I would use AI to get there sooner.', cta: "Let's talk", proyectos: 'See projects' };
+---
+<section class="cierre" aria-labelledby="cierre-titulo">
+  <div class="contenedor">
+    <h2 id="cierre-titulo">{t.titulo}</h2>
+    <p>{t.texto}</p>
+    <div class="acciones">
+      <a class="boton boton--tinta" href={ruta('contacto', lang)}>{t.cta} <Icono nombre="flecha" /></a>
+      <a class="boton boton--borde" href={ruta('proyectos', lang)}>{t.proyectos}</a>
+    </div>
+  </div>
+</section>
