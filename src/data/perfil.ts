@@ -10,4 +10,6 @@ export const PERFIL = {
   /** Hoja de vida descargable (public/cv/), generada con scripts/cv.mjs sin el teléfono. */
   cv: '/cv/mauricio-mosquera-hoja-de-vida.pdf',
   financyai: 'https://financyai.net/',
+  /** Código fuente de este sitio. */
+  repo: 'https://github.com/mauricio1796/portafolio',
 } as const;
